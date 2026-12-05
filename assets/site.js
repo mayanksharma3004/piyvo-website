@@ -122,7 +122,9 @@ navA.forEach(a=>{const s=document.querySelector(a.getAttribute("href"));if(s)sec
 function splitWords(el){let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const w=document.createElement("span"),s=document.createElement("span");w.className="w";s.textContent=p;s.style.setProperty("--i",i++);w.appendChild(s);f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=="BR")walk(c)})};walk(el)}
 document.querySelectorAll(".split").forEach(splitWords);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
-function watch(){document.querySelectorAll(".rv:not(.in),.rvi:not(.in),.split:not(.in)").forEach(e=>io.observe(e))}
+// .rvi starts fully clipped, so the observer cannot see it: watch its parent instead
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll(":scope>.rvi").forEach(x=>x.classList.add("in"));io2.unobserve(e.target)}}),{threshold:0,rootMargin:"0px 0px -8% 0px"});
+function watch(){document.querySelectorAll(".rv:not(.in),.split:not(.in)").forEach(e=>io.observe(e));document.querySelectorAll(".rvi:not(.in)").forEach(e=>io2.observe(e.parentElement))}
 document.querySelectorAll("[data-count]").forEach(el=>{const n=+el.dataset.count;new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();if(REDUCE)return;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1700);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}).observe(el)});
 
 /* ---------- hero water quality demo ---------- */
