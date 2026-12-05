@@ -1,0 +1,29 @@
+[build]
+  publish = "."
+
+# Send every visitor to the main domain https://piyvo.com
+[[redirects]]
+  from = "https://piyvo.in/*"
+  to = "https://piyvo.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.piyvo.in/*"
+  to = "https://piyvo.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.piyvo.com/*"
+  to = "https://piyvo.com/:splat"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
