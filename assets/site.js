@@ -47,131 +47,25 @@ const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const norm=s=>String(s==null?"":s).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9₹]+/g," ").trim();
 const sm=s=>s.replace(/\.webp$/,"-s.webp");
 
-/* PIYVO system illustrations: one shared <defs>, one drawing per kind (viewBox 0 0 400 480) */
-const ARTDEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<linearGradient id="aW" x1="0" x2="1"><stop offset="0" stop-color="#E4E9EF"/><stop offset=".32" stop-color="#FFFFFF"/><stop offset=".62" stop-color="#F3F5F8"/><stop offset="1" stop-color="#CBD3DD"/></linearGradient>
-<linearGradient id="aWh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#F0F3F6"/><stop offset="1" stop-color="#CCD4DE"/></linearGradient>
-<linearGradient id="aS" x1="0" x2="1"><stop offset="0" stop-color="#8F9AA8"/><stop offset=".28" stop-color="#E6EAEF"/><stop offset=".42" stop-color="#FFFFFF"/><stop offset=".72" stop-color="#BCC5D0"/><stop offset="1" stop-color="#848F9D"/></linearGradient>
-<linearGradient id="aSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F7F9"/><stop offset=".55" stop-color="#C7CED8"/><stop offset="1" stop-color="#8E99A7"/></linearGradient>
-<linearGradient id="aB" x1="0" x2="1"><stop offset="0" stop-color="#174FA8"/><stop offset=".3" stop-color="#3A86E8"/><stop offset=".44" stop-color="#9DCCFB"/><stop offset=".62" stop-color="#4A93EC"/><stop offset="1" stop-color="#16469A"/></linearGradient>
-<linearGradient id="aBh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DCCFB"/><stop offset=".45" stop-color="#3A86E8"/><stop offset="1" stop-color="#174FA8"/></linearGradient>
-<linearGradient id="aG" x1="0" x2="1"><stop offset="0" stop-color="#3A86E8" stop-opacity=".42"/><stop offset=".4" stop-color="#BFE0FF" stop-opacity=".28"/><stop offset="1" stop-color="#2C6FD0" stop-opacity=".5"/></linearGradient>
-<linearGradient id="aN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3360"/><stop offset="1" stop-color="#0B1B38"/></linearGradient>
-<linearGradient id="aQ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BE0F7"/><stop offset="1" stop-color="#2E97D8"/></linearGradient>
-<linearGradient id="aC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EB"/><stop offset="1" stop-color="#B7BEC8"/></linearGradient>
-<radialGradient id="aSd"><stop offset="0" stop-color="#2B3441" stop-opacity=".34"/><stop offset="1" stop-color="#2B3441" stop-opacity="0"/></radialGradient>
-</defs></svg>`;
-const shadow=(cx,w)=>`<ellipse cx="${cx}" cy="432" rx="${w}" ry="14" fill="url(#aSd)"/>`;
-// vertical cylinder with domed top
-const vcyl=(x,y,w,h,fill,dome)=>`<path d="M${x} ${y+(dome?w*.45:0)}${dome?` Q${x} ${y} ${x+w/2} ${y} Q${x+w} ${y} ${x+w} ${y+w*.45}`:` L${x+w} ${y}`} V${y+h-6} Q${x+w} ${y+h} ${x+w/2} ${y+h} Q${x} ${y+h} ${x} ${y+h-6}Z" fill="url(#${fill})"/>`;
-// horizontal cylinder with end caps
-const hcyl=(x,y,l,d,cap)=>`<rect x="${x}" y="${y}" width="${l}" height="${d}" rx="${d*.18}" fill="url(#aWh)"/><rect x="${x-6}" y="${y-2}" width="12" height="${d+4}" rx="5" fill="${cap||"url(#aN)"}"/><rect x="${x+l-6}" y="${y-2}" width="12" height="${d+4}" rx="5" fill="${cap||"url(#aN)"}"/>`;
-const ART={
-"ro-c":`${shadow(200,150)}
-<rect x="78" y="108" width="12" height="318" rx="3" fill="url(#aS)"/><rect x="310" y="108" width="12" height="318" rx="3" fill="url(#aS)"/>
-<rect x="78" y="104" width="244" height="12" rx="4" fill="url(#aSh)"/><rect x="78" y="262" width="244" height="9" rx="3" fill="url(#aSh)"/><rect x="72" y="412" width="256" height="14" rx="4" fill="url(#aSh)"/>
-${hcyl(104,132,192,34)}${hcyl(104,176,192,34)}${hcyl(104,220,192,34)}
-<rect x="112" y="141" width="56" height="5" rx="2" fill="#3A86E8" opacity=".85"/><rect x="112" y="185" width="56" height="5" rx="2" fill="#3A86E8" opacity=".85"/><rect x="112" y="229" width="56" height="5" rx="2" fill="#3A86E8" opacity=".85"/>
-<g>${[104,152,200].map(x=>`<rect x="${x}" y="294" width="38" height="104" rx="10" fill="url(#aG)" stroke="#9DB7D6" stroke-width="1.2"/><rect x="${x+9}" y="306" width="20" height="84" rx="5" fill="#FFFFFF" opacity=".92"/><rect x="${x-3}" y="284" width="44" height="14" rx="4" fill="url(#aN)"/>`).join("")}</g>
-<path d="M123 284 V276 H270" fill="none" stroke="#AEB8C4" stroke-width="5" stroke-linecap="round"/>
-<circle cx="252" cy="304" r="17" fill="#fff" stroke="#0B1B38" stroke-width="3"/><path d="M252 304 L262 296" stroke="#0B1B38" stroke-width="2.5" stroke-linecap="round"/><circle cx="252" cy="304" r="2.5" fill="#0B1B38"/>
-<rect x="240" y="334" width="62" height="64" rx="7" fill="url(#aW)" stroke="#D3DAE3"/><rect x="249" y="343" width="44" height="22" rx="3" fill="url(#aN)"/><text x="271" y="359" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="#7FD3F5">100</text><circle cx="256" cy="381" r="4.5" fill="#2BB5E8"/><circle cx="271" cy="381" r="4.5" fill="#46C37B"/><circle cx="286" cy="381" r="4.5" fill="#D9DEE5"/>`,
-"ro-i":`${shadow(200,175)}
-<rect x="36" y="402" width="328" height="20" rx="4" fill="url(#aSh)"/>
-<rect x="54" y="140" width="12" height="264" rx="3" fill="url(#aS)"/><rect x="334" y="140" width="12" height="264" rx="3" fill="url(#aS)"/><rect x="54" y="136" width="292" height="12" rx="4" fill="url(#aSh)"/><rect x="54" y="258" width="292" height="9" rx="3" fill="url(#aSh)"/>
-${hcyl(84,160,232,40)}${hcyl(84,210,232,40)}
-<rect x="96" y="170" width="70" height="6" rx="3" fill="#3A86E8" opacity=".8"/><rect x="96" y="220" width="70" height="6" rx="3" fill="#3A86E8" opacity=".8"/>
-<path d="M110 300 V280 H300" fill="none" stroke="#AEB8C4" stroke-width="7" stroke-linecap="round"/>
-${vcyl(84,300,46,100,"aS",false)}<rect x="80" y="252" width="54" height="52" rx="8" fill="url(#aB)"/><rect x="88" y="244" width="38" height="10" rx="4" fill="url(#aN)"/>
-${[0,1,2,3].map(i=>`<rect x="86" y="${318+i*18}" width="42" height="3" rx="1.5" fill="#8E99A7" opacity=".5"/>`).join("")}
-<rect x="208" y="292" width="112" height="104" rx="9" fill="url(#aW)" stroke="#D3DAE3"/><rect x="220" y="304" width="88" height="34" rx="4" fill="url(#aN)"/><text x="264" y="327" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="600" fill="#7FD3F5">1000 LPH</text>
-<circle cx="232" cy="358" r="6" fill="#2BB5E8"/><circle cx="252" cy="358" r="6" fill="#46C37B"/><circle cx="272" cy="358" r="6" fill="#D9DEE5"/><rect x="288" y="350" width="20" height="30" rx="4" fill="url(#aN)"/><rect x="222" y="374" width="56" height="6" rx="3" fill="#D9DEE5"/>`,
-"plant":`${shadow(205,180)}
-${vcyl(226,104,138,322,"aW",true)}<path d="M240 150 H350" stroke="#D3DAE3" stroke-width="2"/><path d="M240 250 H350 M240 350 H350" stroke="#DDE3EA" stroke-width="2"/>
-${[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="336" y="${150+i*26}" width="16" height="3" rx="1.5" fill="#8E99A7"/>`).join("")}<rect x="334" y="146" width="3" height="270" fill="#8E99A7"/><rect x="351" y="146" width="3" height="270" fill="#8E99A7"/>
-${vcyl(36,168,64,256,"aB",true)}${vcyl(112,168,64,256,"aB",true)}
-<rect x="52" y="146" width="32" height="24" rx="5" fill="url(#aN)"/><circle cx="68" cy="146" r="9" fill="#fff" stroke="#0B1B38" stroke-width="3"/>
-<rect x="128" y="146" width="32" height="24" rx="5" fill="url(#aN)"/><circle cx="144" cy="146" r="9" fill="#fff" stroke="#0B1B38" stroke-width="3"/>
-<path d="M84 160 H128 M160 160 H200 V330" fill="none" stroke="#AEB8C4" stroke-width="6" stroke-linecap="round"/>
-<rect x="186" y="320" width="150" height="104" rx="6" fill="none"/>
-${hcyl(196,336,150,30)}${hcyl(196,376,150,30)}
-<rect x="186" y="412" width="174" height="12" rx="4" fill="url(#aSh)"/>`,
-"stp":`${shadow(200,180)}
-<rect x="196" y="122" width="22" height="70" rx="4" fill="url(#aS)"/><rect x="58" y="150" width="86" height="58" rx="9" fill="url(#aW)" stroke="#D3DAE3"/><circle cx="88" cy="179" r="17" fill="none" stroke="#9AA5B2" stroke-width="3"/><path d="M88 162 V196 M71 179 H105 M76 167 L100 191 M100 167 L76 191" stroke="#B9C2CD" stroke-width="2"/><rect x="114" y="166" width="22" height="26" rx="3" fill="url(#aN)"/>
-<path d="M144 176 H207 V196" fill="none" stroke="#AEB8C4" stroke-width="6" stroke-linecap="round"/>
-<rect x="36" y="210" width="328" height="214" rx="6" fill="url(#aC)"/>
-<rect x="50" y="222" width="94" height="190" fill="#8DA39A"/><rect x="156" y="222" width="94" height="190" fill="#7FB4CF"/><rect x="262" y="222" width="88" height="190" fill="url(#aQ)"/>
-<rect x="50" y="222" width="94" height="26" fill="#C9CED6"/><rect x="156" y="222" width="94" height="26" fill="#C9CED6"/><rect x="262" y="222" width="88" height="26" fill="#C9CED6"/>
-<path d="M50 252 q12 -5 24 0 t24 0 t24 0 t22 0 M156 252 q12 -5 24 0 t24 0 t24 0 t22 0 M262 252 q11 -5 22 0 t22 0 t22 0 t22 0" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
-<rect x="144" y="216" width="12" height="196" fill="url(#aSh)"/><rect x="250" y="216" width="12" height="196" fill="url(#aSh)"/>
-${[[176,380,7],[196,350,5],[222,392,6],[186,312,4],[232,330,5],[204,280,4],[226,290,3],[172,290,3],[214,368,4]].map(b=>`<circle cx="${b[0]}" cy="${b[1]}" r="${b[2]}" fill="#fff" opacity=".85"/>`).join("")}
-<path d="M207 196 V396" stroke="#E9EDF1" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
-<rect x="356" y="300" width="30" height="14" rx="3" fill="url(#aSh)"/><path d="M383 322 q-6 10 0 16 q6 -6 0 -16z" fill="#3A86E8"/>`,
-"pool":`${shadow(200,185)}
-${vcyl(262,150,74,124,"aB",true)}<rect x="282" y="128" width="34" height="24" rx="5" fill="url(#aN)"/><circle cx="299" cy="128" r="10" fill="#fff" stroke="#0B1B38" stroke-width="3"/>
-${vcyl(208,236,40,40,"aS",false)}<rect x="202" y="226" width="52" height="16" rx="5" fill="url(#aB)"/><path d="M248 258 H262" stroke="#AEB8C4" stroke-width="6"/>
-<path d="M24 420 L64 296 H336 L376 420 Z" fill="#F4F6F8"/><path d="M46 408 L78 306 H322 L354 408 Z" fill="url(#aQ)"/>
-<path d="M84 330 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 M70 366 q22 -8 44 0 t44 0 t44 0 t44 0 t44 0 M60 396 q24 -8 48 0 t48 0 t48 0 t48 0 t48 0" fill="none" stroke="#fff" stroke-width="2.4" opacity=".55"/>
-<path d="M300 300 V250 a14 14 0 0 1 28 0 M318 300 V256" fill="none" stroke="#B9C2CD" stroke-width="5" stroke-linecap="round"/>
-<path d="M24 420 L64 296 H336 L376 420" fill="none" stroke="#DDE3EA" stroke-width="3"/>`,
-"park":`${shadow(200,185)}
-<path d="M70 92 C150 92 160 150 120 190 C80 230 110 270 190 280 C250 288 270 300 286 318" fill="none" stroke="#174FA8" stroke-width="30" stroke-linecap="round"/>
-<path d="M70 92 C150 92 160 150 120 190 C80 230 110 270 190 280 C250 288 270 300 286 318" fill="none" stroke="#5AA9F0" stroke-width="22" stroke-linecap="round"/>
-<path d="M70 86 C150 86 156 146 116 186 C78 226 108 264 190 274" fill="none" stroke="#BFE0FF" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-<rect x="62" y="96" width="9" height="210" fill="url(#aS)"/><rect x="112" y="200" width="9" height="106" fill="url(#aS)"/><rect x="186" y="286" width="9" height="30" fill="url(#aS)"/>
-<rect x="46" y="76" width="44" height="14" rx="4" fill="url(#aSh)"/>
-<path d="M24 420 L64 306 H336 L376 420 Z" fill="#F4F6F8"/><path d="M46 410 L78 316 H322 L354 410 Z" fill="url(#aQ)"/>
-<path d="M90 340 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 M72 374 q22 -8 44 0 t44 0 t44 0 t44 0 t44 0" fill="none" stroke="#fff" stroke-width="2.4" opacity=".55"/>
-<ellipse cx="292" cy="326" rx="26" ry="7" fill="#fff" opacity=".7"/>
-${vcyl(318,196,52,94,"aB",true)}<rect x="330" y="180" width="28" height="18" rx="4" fill="url(#aN)"/>`,
-"soft":`${shadow(205,130)}
-${vcyl(104,150,84,276,"aB",true)}<rect x="104" y="250" width="84" height="22" fill="#fff" opacity=".9"/><text x="146" y="266" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" letter-spacing="1" fill="#0B1B38">RESIN</text>
-<rect x="110" y="96" width="72" height="58" rx="10" fill="url(#aN)"/><rect x="122" y="108" width="48" height="20" rx="3" fill="#0E2A55"/><text x="146" y="123" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="#7FD3F5">12:00</text><circle cx="134" cy="141" r="4" fill="#2BB5E8"/><circle cx="158" cy="141" r="4" fill="#D9DEE5"/>
-${vcyl(218,246,98,180,"aW",false)}<ellipse cx="267" cy="246" rx="49" ry="10" fill="#DCE2EA"/><rect x="226" y="238" width="82" height="12" rx="6" fill="url(#aN)"/>
-<rect x="234" y="300" width="24" height="96" rx="6" fill="#E9EDF2" stroke="#D3DAE3"/><rect x="236" y="340" width="20" height="54" rx="5" fill="#fff"/>
-<path d="M182 120 C214 120 232 150 236 238" fill="none" stroke="#0B1B38" stroke-width="3" stroke-linecap="round"/>`,
-"lab":`${shadow(200,150)}
-<rect x="88" y="140" width="190" height="276" rx="20" fill="url(#aW)" stroke="#D3DAE3"/>
-<rect x="110" y="166" width="146" height="78" rx="9" fill="url(#aN)"/><text x="183" y="214" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-size="40" fill="#7FD3F5">0.0</text><text x="183" y="234" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="600" fill="#9CB3D6">ppm TDS</text>
-<circle cx="134" cy="272" r="9" fill="#EEF1F5" stroke="#C9D1DB"/><circle cx="160" cy="272" r="9" fill="#EEF1F5" stroke="#C9D1DB"/><circle cx="186" cy="272" r="9" fill="#2BB5E8"/>
-<rect x="110" y="300" width="146" height="94" rx="10" fill="#F1F4F7"/><path d="M118 316 H248 M118 334 H248 M118 352 H248 M118 370 H248" stroke="#E1E6EC" stroke-width="2"/>
-<path d="M278 186 H316 Q330 186 330 200 V262" fill="none" stroke="url(#aN)" stroke-width="9" stroke-linecap="round"/><rect x="320" y="258" width="20" height="16" rx="4" fill="url(#aN)"/>
-<path d="M330 280 V292" stroke="#5AA9F0" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/>
-<path d="M302 312 H358 L352 418 H308 Z" fill="#fff" fill-opacity=".55" stroke="#B9C7D8" stroke-width="2"/><path d="M305 350 H355 L352 416 H308 Z" fill="#9DCCFB" opacity=".75"/><path d="M314 330 H330 M314 346 H326" stroke="#B9C7D8" stroke-width="2"/>`,
-"mem":`${shadow(200,160)}
-${vcyl(56,112,74,312,"aW",false)}<ellipse cx="93" cy="112" rx="37" ry="9" fill="#E1E6EC"/><ellipse cx="93" cy="112" rx="13" ry="4" fill="#9AA5B2"/><rect x="56" y="190" width="74" height="60" fill="#3A86E8" opacity=".9"/><text x="93" y="226" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#fff">RO</text><rect x="54" y="146" width="78" height="8" rx="4" fill="url(#aN)"/>
-${vcyl(158,180,58,244,"aW",false)}${Array.from({length:7},(_,i)=>`<rect x="${164+i*7.4}" y="196" width="3.2" height="212" rx="1.6" fill="#D3DAE3"/>`).join("")}<rect x="154" y="176" width="66" height="14" rx="5" fill="#D9DEE5"/><rect x="154" y="410" width="66" height="14" rx="5" fill="#D9DEE5"/>
-<rect x="246" y="150" width="100" height="34" rx="8" fill="url(#aN)"/><rect x="232" y="158" width="16" height="16" rx="3" fill="url(#aSh)"/><rect x="344" y="158" width="16" height="16" rx="3" fill="url(#aSh)"/>
-<path d="M254 184 H338 V398 Q338 424 312 424 H280 Q254 424 254 398 Z" fill="url(#aG)" stroke="#8FB5E0" stroke-width="1.5"/><rect x="274" y="196" width="44" height="214" rx="10" fill="#fff" opacity=".9"/>`,
-"pump":`${shadow(200,150)}
-<rect x="66" y="362" width="258" height="16" rx="4" fill="url(#aSh)"/>
-<rect x="80" y="270" width="150" height="90" rx="14" fill="url(#aSh)"/>${Array.from({length:8},(_,i)=>`<rect x="${96+i*16}" y="276" width="5" height="78" rx="2.5" fill="#8E99A7" opacity=".35"/>`).join("")}
-<rect x="62" y="280" width="26" height="70" rx="10" fill="url(#aN)"/>
-<path d="M228 266 H270 Q302 266 302 298 V334 Q302 362 274 362 H228 Z" fill="url(#aBh)"/><circle cx="262" cy="314" r="20" fill="#2C6FD0" opacity=".55"/>
-<rect x="272" y="206" width="16" height="62" fill="url(#aS)"/><rect x="266" y="252" width="28" height="10" rx="3" fill="url(#aSh)"/>
-<circle cx="280" cy="180" r="30" fill="#fff" stroke="#0B1B38" stroke-width="5"/><path d="M262 188 A20 20 0 0 1 298 188" fill="none" stroke="#D9DEE5" stroke-width="4"/><path d="M280 180 L294 166" stroke="#0B1B38" stroke-width="3" stroke-linecap="round"/><circle cx="280" cy="180" r="4" fill="#0B1B38"/>
-<path d="M302 320 H352" stroke="#AEB8C4" stroke-width="12"/><rect x="330" y="296" width="18" height="48" rx="4" fill="url(#aSh)"/><rect x="320" y="282" width="38" height="10" rx="4" fill="url(#aN)"/>`};
-const art=(k,lab)=>{let s=ART[k]||ART["ro-c"];if(lab)s=s.replace(/>(100|1000 LPH)<\/text>/,">"+lab+"</text>");return`<svg class="art" viewBox="0 0 400 480" aria-hidden="true">${s}</svg>`};
-document.body.insertAdjacentHTML("afterbegin",ARTDEFS);
 
 /* ---------- data ---------- */
 const P=[
 {id:1,cat:"Domestic",n:"PIYVO Signature Azure",d:"Our signature home purifier in white with an azure accent, an LED panel and a tank level window.",img:"img/p-azure.webp",cut:1,c:"azure",m:"buy",b:"Signature",pr:8000,k:"blue home ro purifier",s:{"Purification":"RO + UV + UF + Mineral & Alkaline","TDS controller":"Optional add-on","Display":"LED status panel with touch keys","Tank":"Level window on the front","Finish":"White with azure accents"}},
 {id:2,cat:"Domestic",n:"PIYVO Signature Copper",d:"The Signature in white with a warm copper accent, made to look as good as the water tastes.",img:"img/p-copper.webp",cut:1,c:"copper",m:"buy",b:"Signature",pr:8000,k:"home ro purifier",s:{"Purification":"RO + UV + UF + Mineral & Alkaline","TDS controller":"Optional add-on","Display":"LED status panel with touch keys","Tank":"Level window on the front","Finish":"White with copper accents"}},
 {id:3,cat:"Domestic",n:"PIYVO Signature Black",d:"Graphite body, brushed-metal trim and a see-through tank. Our most premium home purifier.",img:"img/p-black.webp",cut:1,c:"black",m:"buy",b:"Signature Black",pr:10000,k:"graphite premium home ro purifier",s:{"Purification":"RO + UV + UF + Mineral & Alkaline","TDS controller":"Optional add-on","Display":"Power, tank-full and purifying indicators","Tank":"Transparent, see your water level","Finish":"Graphite with metal trim"}},
-{id:4,cat:"Commercial",n:"Commercial RO 25 LPH",d:"Compact, reliable purification for shops, clinics and small offices.",a:"ro-c",al:"25",m:"quote",b:"",k:"shop clinic office",s:{"Capacity":"25 litres per hour","Technology":"RO + UV","Ideal for":"Shops, clinics, small offices","Installation":"By PIYVO technicians"}},
-{id:5,cat:"Commercial",n:"Commercial RO 50 LPH",d:"Steady output for busy offices, cafés and restaurants.",a:"ro-c",al:"50",m:"quote",b:"",k:"office cafe restaurant",s:{"Capacity":"50 litres per hour","Technology":"RO + UV","Ideal for":"Offices, cafés, restaurants","Installation":"By PIYVO technicians"}},
-{id:6,cat:"Commercial",n:"Commercial RO 100 LPH",d:"For schools, hotels and institutions that run all day.",a:"ro-c",al:"100",m:"quote",b:"",k:"school hotel hospital institution",s:{"Capacity":"100 litres per hour","Technology":"RO + UV, softener option","Ideal for":"Schools, hotels, institutions","Installation":"By PIYVO technicians"}},
-{id:7,cat:"Industrial",n:"Industrial RO Plant 500 LPH",d:"Stainless steel skid with complete pre-treatment.",a:"ro-i",al:"500 LPH",m:"quote",b:"Made to order",k:"factory plant steel",s:{"Capacity":"500 litres per hour","Pre-treatment":"Multimedia, carbon, softener","Build":"Stainless steel skid","Operation":"Automatic"}},
-{id:8,cat:"Industrial",n:"Industrial RO Plant 1000 LPH",d:"Fully automatic plant with optional PLC control.",a:"ro-i",al:"1000 LPH",m:"quote",b:"Made to order",k:"factory plant plc automatic",s:{"Capacity":"1000 litres per hour","Pre-treatment":"Multimedia, carbon, softener","Control":"Automatic, PLC optional","Operation":"Continuous duty"}},
-{id:9,cat:"Industrial",n:"Large Plants: 10,000 L to 5 Lakh L",d:"Engineered to your site and source water, from survey to commissioning.",a:"plant",m:"quote",b:"Custom",k:"township society large big plant water treatment",s:{"Capacity":"10,000 L to 5 lakh L per day","Design":"Site-specific engineering","Includes":"Survey, build, install, commissioning","Support":"Annual maintenance contracts"}},
-{id:10,cat:"STP",n:"Sewage Treatment Plant (STP / ETP)",d:"Turn wastewater into reusable water for societies, hotels and industry.",a:"stp",m:"quote",b:"Custom",k:"sewage wastewater effluent reuse etp mbbr sbr",s:{"Capacity":"Custom","Process":"MBBR / SBR / as required","Output":"Treated water for reuse","Ideal for":"Societies, hotels, factories"}},
-{id:11,cat:"Pools",n:"Swimming Pool Filtration",d:"Crystal-clear pools with filtration, circulation and dosing.",a:"pool",m:"quote",b:"",k:"swimming pool sand filter",s:{"Includes":"Sand filters, pumps, dosing","Ideal for":"Homes, hotels, clubs","Design":"Sized to pool volume"}},
-{id:12,cat:"Pools",n:"Water Park Systems",d:"High-capacity filtration and circulation for rides and wave pools.",a:"park",m:"quote",b:"Custom",k:"water park resort wave pool slides",s:{"Includes":"Filtration, circulation, dosing","Ideal for":"Water parks and resorts","Design":"Engineered per attraction"}},
-{id:13,cat:"Softeners",n:"Automatic Water Softener",d:"Removes hardness to protect pipes, geysers and machines.",a:"soft",m:"buy",b:"",k:"hard water hardness scaling salt geyser",s:{"Type":"Automatic, resin based","Ideal for":"Homes, hotels, industry","Benefit":"No scaling, softer water","Regeneration":"Salt"}},
-{id:14,cat:"Lab",n:"Zero-TDS Lab Water System",d:"Ultra-pure water for laboratories, batteries and pharma.",a:"lab",m:"quote",b:"",k:"lab laboratory pharma battery dm demineralised ultra pure distilled",s:{"Output":"Near-zero TDS","Process":"RO + DM + polishing","Ideal for":"Labs, pharma, batteries"}},
-{id:15,cat:"Components",n:"RO Membranes & Filters",d:"Membranes, cartridges and housings for most systems.",a:"mem",m:"buy",b:"",k:"membrane filter cartridge candle housing spare parts",s:{"Range":"Domestic to industrial sizes","Includes":"Membranes, cartridges, housings","Tip":"Share your model when ordering"}},
-{id:16,cat:"Components",n:"Pumps, Valves & Spares",d:"Booster pumps, valves, gauges and spares.",a:"pump",m:"buy",b:"",k:"pump booster motor valve gauge spare parts",s:{"Range":"Booster pumps to industrial pumps","Includes":"Valves, gauges, fittings","Tip":"Share your model when ordering"}}];
+{id:4,cat:"Commercial",n:"Commercial RO 25 LPH",d:"Compact, reliable purification for shops, clinics and small offices.",img:"img/ph-4.webp",cap:"25 LPH",m:"quote",b:"",k:"shop clinic office",s:{"Capacity":"25 litres per hour","Technology":"RO + UV","Ideal for":"Shops, clinics, small offices","Installation":"By PIYVO technicians"}},
+{id:5,cat:"Commercial",n:"Commercial RO 50 LPH",d:"Steady output for busy offices, cafés and restaurants.",img:"img/ph-5.webp",cap:"50 LPH",m:"quote",b:"",k:"office cafe restaurant",s:{"Capacity":"50 litres per hour","Technology":"RO + UV","Ideal for":"Offices, cafés, restaurants","Installation":"By PIYVO technicians"}},
+{id:6,cat:"Commercial",n:"Commercial RO 100 LPH",d:"For schools, hotels and institutions that run all day.",img:"img/ph-6.webp",cap:"100 LPH",m:"quote",b:"",k:"school hotel hospital institution",s:{"Capacity":"100 litres per hour","Technology":"RO + UV, softener option","Ideal for":"Schools, hotels, institutions","Installation":"By PIYVO technicians"}},
+{id:7,cat:"Industrial",n:"Industrial RO Plant 500 LPH",d:"Stainless steel skid with complete pre-treatment.",img:"img/ph-7.webp",cap:"500 LPH",m:"quote",b:"Made to order",k:"factory plant steel",s:{"Capacity":"500 litres per hour","Pre-treatment":"Multimedia, carbon, softener","Build":"Stainless steel skid","Operation":"Automatic"}},
+{id:8,cat:"Industrial",n:"Industrial RO Plant 1000 LPH",d:"Fully automatic plant with optional PLC control.",img:"img/ph-8.webp",cap:"1000 LPH",m:"quote",b:"Made to order",k:"factory plant plc automatic",s:{"Capacity":"1000 litres per hour","Pre-treatment":"Multimedia, carbon, softener","Control":"Automatic, PLC optional","Operation":"Continuous duty"}},
+{id:9,cat:"Industrial",n:"Large Plants: 10,000 L to 5 Lakh L",d:"Engineered to your site and source water, from survey to commissioning.",img:"img/ph-9.webp",m:"quote",b:"Custom",k:"township society large big plant water treatment",s:{"Capacity":"10,000 L to 5 lakh L per day","Design":"Site-specific engineering","Includes":"Survey, build, install, commissioning","Support":"Annual maintenance contracts"}},
+{id:10,cat:"STP",n:"Sewage Treatment Plant (STP / ETP)",d:"Turn wastewater into reusable water for societies, hotels and industry.",img:"img/ph-10.webp",m:"quote",b:"Custom",k:"sewage wastewater effluent reuse etp mbbr sbr",s:{"Capacity":"Custom","Process":"MBBR / SBR / as required","Output":"Treated water for reuse","Ideal for":"Societies, hotels, factories"}},
+{id:11,cat:"Pools",n:"Swimming Pool Filtration",d:"Crystal-clear pools with filtration, circulation and dosing.",img:"img/ph-11.webp",m:"quote",b:"",k:"swimming pool sand filter",s:{"Includes":"Sand filters, pumps, dosing","Ideal for":"Homes, hotels, clubs","Design":"Sized to pool volume"}},
+{id:12,cat:"Pools",n:"Water Park Systems",d:"High-capacity filtration and circulation for rides and wave pools.",img:"img/ph-12.webp",m:"quote",b:"Custom",k:"water park resort wave pool slides",s:{"Includes":"Filtration, circulation, dosing","Ideal for":"Water parks and resorts","Design":"Engineered per attraction"}},
+{id:13,cat:"Softeners",n:"Automatic Water Softener",d:"Removes hardness to protect pipes, geysers and machines.",img:"img/ph-13.webp",m:"buy",b:"",k:"hard water hardness scaling salt geyser",s:{"Type":"Automatic, resin based","Ideal for":"Homes, hotels, industry","Benefit":"No scaling, softer water","Regeneration":"Salt"}},
+{id:14,cat:"Lab",n:"Zero-TDS Lab Water System",d:"Ultra-pure water for laboratories, batteries and pharma.",img:"img/ph-14.webp",m:"quote",b:"",k:"lab laboratory pharma battery dm demineralised ultra pure distilled",s:{"Output":"Near-zero TDS","Process":"RO + DM + polishing","Ideal for":"Labs, pharma, batteries"}},
+{id:15,cat:"Components",n:"RO Membranes & Filters",d:"Membranes, cartridges and housings for most systems.",img:"img/ph-15.webp",m:"buy",b:"",k:"membrane filter cartridge candle housing spare parts",s:{"Range":"Domestic to industrial sizes","Includes":"Membranes, cartridges, housings","Tip":"Share your model when ordering"}},
+{id:16,cat:"Components",n:"Pumps, Valves & Spares",d:"Booster pumps, valves, gauges and spares.",img:"img/ph-16.webp",m:"buy",b:"",k:"pump booster motor valve gauge spare parts",s:{"Range":"Booster pumps to industrial pumps","Includes":"Valves, gauges, fittings","Tip":"Share your model when ordering"}}];
 const byId=id=>P.find(p=>p.id==id);
 const priceOf=p=>p.pr?inr(p.pr):(p.m=="buy"?"Best price":"Custom quote");
 const CATL={Domestic:"Home",STP:"STP / ETP",Pools:"Pools & parks",Lab:"Lab water"};
@@ -201,7 +95,8 @@ function go(sel){closePal(true);closeAll();const el=document.querySelector(sel);
 function tween(el,to,dur,fmt){fmt=fmt||(v=>v);const from=el.dataset.v!==undefined?+el.dataset.v:(+String(el.textContent).replace(/[^\d]/g,"")||0);el.dataset.v=to;if(REDUCE||from===to){el.textContent=fmt(to);return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/(dur||900)),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(f)})(t0)}
 function okHTML(h,p,url,label){return`<div class="okv"><div class="tick"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></div><h3>${h}</h3><p>${p}</p>${url?`<a class="btn wa" href="${url}" target="_blank" rel="noopener">${label||"Open WhatsApp"}</a>`:""}</div>`}
 function openWA(url){try{window.open(url,"_blank","noopener")}catch(e){}}
-function thumb(p,sizes){return p.cut?`<img class="cut" src="${sm(p.img)}" srcset="${sm(p.img)} 480w, ${p.img} 960w" sizes="${sizes||"300px"}" alt="${esc(p.n)}" loading="lazy">`:art(p.a,p.al)}
+function thumb(p,sizes,cap){if(p.cut)return`<img class="cut" src="${sm(p.img)}" srcset="${sm(p.img)} 480w, ${p.img} 960w" sizes="${sizes||"300px"}" alt="${esc(p.n)}" loading="lazy">`;return`<img class="ph" src="${sm(p.img)}" srcset="${sm(p.img)} 400w, ${p.img} 800w" sizes="${sizes||"300px"}" alt="${esc(p.n)}" loading="lazy" decoding="async">`+(cap&&p.cap?`<span class="cap">${p.cap}</span>`:"")}
+const mini=p=>`<img class="${p.cut?"cut":"ph"}" src="${sm(p.img)}" alt="" loading="lazy">`;
 const ok1=s=>String(s).replace(/[^\w\s-]/g,"");
 $("yr").textContent=new Date().getFullYear();
 document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG")t.style.opacity=0},true);
@@ -408,6 +303,64 @@ pgo(0);
 const tcr=$("tcr");tcr.style.setProperty("--p","37.5%");
 tcr.addEventListener("input",()=>{const v=+tcr.value;tcr.style.setProperty("--p",((v-40)/160*100)+"%");$("tcv").textContent=v+" ppm";$("tct").textContent=v<70?"Very light and soft, close to lab-pure water.":v<=150?"Balanced and recommended for daily drinking.":"Mineral-rich, with a fuller taste.";pi=-1;pgo(ST.length-1)});
 
+/* ---------- walk-through scenes: real photos + depth maps, rendered with WebGL parallax ---------- */
+const SC={office:"Office",hotel:"Hotel",factory:"Factory floor",society:"Housing society",school:"School",hospital:"Hospital",lab:"Laboratory",pool:"Resort pool",park:"Water park"};
+const scSrc=k=>"img/sc-"+k+(innerWidth<760?"-m":"")+".webp";
+const WALK=(()=>{
+ const VS="attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}";
+ const FS="precision mediump float;varying vec2 v;uniform sampler2D iA,dA,iB,dB;uniform vec2 cA,cB;uniform vec3 mA,mB;uniform float k,hA,hB;"+
+ "float dp(sampler2D d,vec2 u,float h){return h>.5?texture2D(d,u).r:mix(.12,.8,u.y);}"+
+ "vec3 lk(sampler2D im,sampler2D d,float h,vec2 c,vec3 m){vec2 q=v-.5,s=v;for(int i=0;i<3;i++){float z=dp(d,.5+(s-.5)*c,h);s=.5+q*(1.-m.x*z)-m.yz*(z-.35);}return texture2D(im,.5+(s-.5)*c).rgb;}"+
+ "void main(){vec3 a=lk(iA,dA,hA,cA,mA);vec3 col=a;if(k>0.){col=mix(a,lk(iB,dB,hB,cB,mB),k);}vec2 w=v-.5;col*=1.-.36*dot(w,w);gl_FragColor=vec4(col,1.);}";
+ let gl=null,cv=null,U={},stage=null,list=[],cur=0,t0=0,raf=0,vis=false,onl=null,px=0,py=0,tx=0,ty=0,dead=false;
+ const cache=new Map();
+ function init(){if(gl||dead)return!!gl;try{cv=document.createElement("canvas");cv.className="sc-gl";cv.setAttribute("aria-hidden","true");
+  gl=cv.getContext("webgl",{antialias:false,alpha:false,premultipliedAlpha:false,preserveDrawingBuffer:false})||cv.getContext("experimental-webgl");if(!gl)throw 0;
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 0;gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  "iA dA iB dB cA cB mA mB k hA hB".split(" ").forEach(n=>U[n]=gl.getUniformLocation(pr,n));[0,1,2,3].forEach((u,i)=>gl.uniform1i(U[["iA","dA","iB","dB"][i]],u));
+  U.blank=tex(null);
+  cv.addEventListener("webglcontextlost",e=>{e.preventDefault();dead=true;stop();if(stage)stage.classList.remove("gl")});
+  return true}catch(e){gl=null;dead=true;return false}}
+ function tex(img){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+  if(img)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([128,128,128]));
+  [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));return t}
+ function load(src){if(!src)return Promise.resolve(null);if(cache.has(src))return cache.get(src);
+  const pr=new Promise(res=>{const im=new Image();im.decoding="async";im.onload=()=>res({t:tex(im),w:im.naturalWidth,h:im.naturalHeight});im.onerror=()=>res(null);im.src=src});cache.set(src,pr);return pr}
+ const ease=x=>x<=0?0:x>=1?1:.5-.5*Math.cos(Math.PI*x);
+ const DUR=8200,FADE=1500,Z=.17;
+ function size(){if(!stage)return;const r=stage.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.75),w=Math.max(2,Math.round(r.width*d)),h=Math.max(2,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h)}
+ function cov(S){const ca=cv.width/cv.height,ia=S.img.w/S.img.h,o=.9;return ca>ia?[o,o*ia/ca]:[o*ca/ia,o]}
+ function bind(S,ui,ud,uc,uh){gl.activeTexture(gl.TEXTURE0+ui);gl.bindTexture(gl.TEXTURE_2D,S.img.t);gl.activeTexture(gl.TEXTURE0+ud);gl.bindTexture(gl.TEXTURE_2D,S.dep?S.dep.t:U.blank);gl.uniform2fv(U[uc],cov(S));gl.uniform1f(U[uh],S.dep?1:0)}
+ function frame(now){raf=0;if(!vis||!stage||!list.length||!list[cur].img)return;size();
+  tx+=(px-tx)*.05;ty+=(py-ty)*.05;const sw=now/1000;
+  const lat=(ph)=>[.016*Math.sin(sw*.23+ph)+tx*.03,.008*Math.cos(sw*.19+ph)+ty*.018];
+  let k=0,A=list[cur],B=null,zA,zB=0;
+  if(list.length<2){zA=Z*(.5-.5*Math.cos(2*Math.PI*(now-t0)/17000))}
+  else{const e=now-t0;zA=Z*ease(e/(DUR+FADE));const nx=(cur+1)%list.length;
+   if(e>DUR){if(list[nx].img){B=list[nx];k=ease((e-DUR)/FADE);zB=Z*ease((e-DUR)/(DUR+FADE));if(e>=DUR+FADE){cur=nx;t0+=DUR;A=B;B=null;k=0;zA=zB;onl&&onl(A.k)}else if(k>.5&&!frame.sw){frame.sw=1;onl&&onl(B.k)}}else t0=now-DUR}
+   if(e<DUR)frame.sw=0}
+  bind(A,0,1,"cA","hA");const la=lat(0);gl.uniform3f(U.mA,zA,la[0],la[1]);
+  if(B){bind(B,2,3,"cB","hB");const lb=lat(1.7);gl.uniform3f(U.mB,zB,lb[0],lb[1])}
+  gl.uniform1f(U.k,k);gl.drawArrays(gl.TRIANGLES,0,3);
+  if(!stage.classList.contains("gl"))stage.classList.add("gl");
+  raf=requestAnimationFrame(frame)}
+ function go(){if(!raf&&vis&&!document.hidden)raf=requestAnimationFrame(frame)}
+ function stop(){if(raf)cancelAnimationFrame(raf);raf=0}
+ const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;vis?go():stop()},{rootMargin:"80px"});
+ document.addEventListener("visibilitychange",()=>document.hidden?stop():go());
+ function mount(el,items,cb){stop();if(stage)io.unobserve(stage);stage=el;onl=cb;list=[];cur=0;
+  if(REDUCE||!init())return;el.prepend(cv);px=py=0;
+  if(FINE){el.onpointermove=e=>{const r=el.getBoundingClientRect();px=((e.clientX-r.left)/r.width-.5)*2;py=((e.clientY-r.top)/r.height-.5)*2};el.onpointerleave=()=>{px=py=0}}
+  const my=list=items.map(x=>({k:x.k,img:null,dep:null}));
+  items.forEach((x,i)=>Promise.all([load(x.src),load(x.dep)]).then(([a,d])=>{if(list!==my)return;my[i].img=a;my[i].dep=d;if(i===0&&a){t0=performance.now();go()}}));
+  io.observe(el)}
+ return{mount}})();
+function sceneList(u,pid,L){const f=F.first;let ks={office:["office"],hotel:["hotel"],factory:["factory"],society:["society"],school:["school","hospital"],lab:["lab"],pool:pid==12?["park","pool"]:["pool","park"]}[u];
+ if(ks&&f&&ks.includes(f))ks=[f,...ks.filter(x=>x!==f)];
+ return ks?ks.map(k=>({k,src:scSrc(k),dep:"img/sc-"+k+"-d.webp",label:SC[k]})):[{k:"p",src:byId(pid).img,dep:null,label:byId(pid).n}]}
+
 /* ---------- Water Finder (homes to townships) ---------- */
 const FU=[["home","Home","home"],["office","Office or shop","office"],["hotel","Hotel or café","hotel"],["factory","Factory","factory"],["society","Society","society"],["school","School or hospital","school"],["lab","Lab","lab"],["pool","Pool or park","pool"]];
 const FS=[["bore","Borewell","bore"],["muni","Municipal","muni"],["tank","Tanker or mixed","tank"],["unk","Not sure","q"]];
@@ -417,7 +370,7 @@ const F={use:"home",src:"bore",L:50,touched:0},FC={c:"azure"};let fkey="";
 const litOf=v=>{const L=50*Math.pow(10,v/100*4);return L<1000?Math.round(L/10)*10:L<100000?Math.round(L/100)*100:Math.round(L/5000)*5000};
 const vOf=L=>Math.max(0,Math.min(100,Math.log10(L/50)/4*100));
 const fmtL=L=>L>=100000?(+(L/100000).toFixed(1))+" lakh L":L.toLocaleString("en-IN")+" L";
-function fset(k,v){F[k]=v;if(k=="use"&&!F.touched)F.L=DEFL[v]||50;drawOpts();rec(true)}
+function fset(k,v){F[k]=v;if(k=="use")F.first="";if(k=="use"&&!F.touched)F.L=DEFL[v]||50;drawOpts();rec(true)}
 function drawOpts(){[["o-use",FU,"use"],["o-src",FS,"src"]].forEach(([id,L,k])=>{$(id).innerHTML=L.map(a=>`<button type="button" class="opt${F[k]==a[0]?" on":""}" onclick="fset('${k}','${a[0]}')" aria-pressed="${F[k]==a[0]}">${svg(a[2])}${a[1]}</button>`).join("")})}
 $("qcap").innerHTML=QCP.map(c=>`<button type="button" data-l="${c[1]}">${c[0]}</button>`).join("");
 $("qcap").onclick=e=>{const b=e.target.closest("button");if(!b)return;F.L=+b.dataset.l;F.touched=1;rec(true)};
@@ -441,8 +394,14 @@ function rec(moveSlider){const L=F.L,v=vOf(L),lit=$("lit");if(moveSlider)lit.val
  fkey=key;
  const ch=`<div class="chain"><span class="lbl">How it purifies</span>${chain.map((c,i)=>(i?"<i></i>":"")+`<span style="animation-delay:${i*.06}s">${c}</span>`).join("")}</div><p class="need">${need}</p>`;
  if(home){$("fres").innerHTML=`<div class="ftop swap"><p class="kick">Recommended for you</p><h3>The PIYVO <em>Signature</em></h3><p class="why">${why}</p></div><div id="fcfg" class="swap"></div>${ch}`;mountCfg($("fcfg"),FC,true)}
- else{const p=byId(pid);$("fres").innerHTML=`<div class="ftop swap"><p class="kick">Recommended for you</p><h3>${esc(title)}</h3><p class="why">${why}</p></div><div class="fstage swap">${art(p.a,p.al)}<span class="cr">Illustration</span></div>${ch}<div class="acts"><button type="button" class="btn ink sm" onclick="finderQuote(${pid})">Get a quote ${svg("arrow")}</button><button type="button" class="btn line sm" onclick="openProd(${pid})">View details</button><a class="btn wa sm" id="fwa" target="_blank" rel="noopener">WhatsApp</a></div>`;waF()}}
+ else{const p=byId(pid);$("fres").innerHTML=`<div class="ftop swap"><p class="kick">Recommended for you</p><h3>${esc(title)}</h3><p class="why">${why}</p></div><div class="fstage scene swap" id="fstage">${(()=>{const S=sceneList(F.use,pid,L);return`<img class="sc-img" src="${S[0].src}" alt="${esc(S[0].label)}" decoding="async"><span class="sc-tag"><i></i><span>${S[0].k!="p"?`<span class="sp">Step inside: </span>`:""}<span id="sclab">${esc(S[0].label)}</span></span></span>`})()}<div class="sc-card"><img src="${sm(p.img)}" alt=""><span><small>Recommended</small><b>${esc(title)}</b></span></div><span class="cr">Representative photos</span></div>${ch}<div class="acts"><button type="button" class="btn ink sm" onclick="finderQuote(${pid})">Get a quote ${svg("arrow")}</button><button type="button" class="btn line sm" onclick="openProd(${pid})">View details</button><a class="btn wa sm" id="fwa" target="_blank" rel="noopener">WhatsApp</a></div>`;waF();
+  const S=sceneList(F.use,pid,L);WALK.mount($("fstage"),S,k=>{const l=$("sclab");if(l)l.textContent=SC[k]||""})}}
 drawOpts();rec(true);
+/* step inside: place tiles that open the Water Finder walk-through */
+const PLC=[["hospital","Hospitals","Safe water for wards, kitchens and labs","school",2000],["school","Schools","Clean water for every break","school",2000],["hotel","Hotels & cafés","Water your guests can taste","hotel",2000],["factory","Factories","Process water that protects machines","factory",10000],["society","Housing societies","Plants and STPs for whole communities","society",100000],["lab","Laboratories","Near-zero TDS for precise work","lab",500],["pool","Swimming pools","Crystal clear and safely dosed","pool",30000],["park","Water parks","Built for rides and wave pools","pool",200000]];
+$("prow").innerHTML=PLC.map((t,i)=>`<button type="button" class="pt" onclick="stepIn('${t[0]}')"><img src="img/sc-${t[0]}-m.webp" alt="" loading="lazy" decoding="async"><span class="pt-t"><b>${t[1]}</b><small>${t[2]}</small></span><span class="pt-go">Step inside ${svg("arrow")}</span></button>`).join("");
+function stepIn(k){const t=PLC.find(x=>x[0]==k);if(!t)return;F.use=t[3];F.first=k;F.L=t[4];F.touched=1;fkey="";drawOpts();rec(true);
+ const r=$("fres"),y=r.getBoundingClientRect().top+scrollY-(innerWidth<700?72:96);scrollTo({top:y,behavior:REDUCE?"auto":"smooth"})}
 
 /* ---------- shop ---------- */
 let cur="All";const CATS=["All","Domestic","Commercial","Industrial","STP","Pools","Softeners","Lab","Components"];
@@ -450,10 +409,10 @@ function pick(c){cur=c;draw();go("#shop")}
 function draw(){const q=norm($("q").value);
  $("tabs").innerHTML=CATS.map(t=>`<button type="button" class="tab${t==cur?" on":""}" role="tab" aria-selected="${t==cur}" onclick="cur='${t}';draw()">${CATL[t]||t}</button>`).join("");
  const L=P.filter(p=>(cur=="All"||p.cat==cur)&&(!q||q.split(" ").every(w=>norm([p.n,p.d,p.cat,CATL[p.cat]||"",p.k||""].join(" ")).includes(w))));
- $("prods").innerHTML=L.map((p,i)=>`<article class="card" style="--dl:${Math.min(i,8)*.05}s"><div class="ph${p.cut?" c":""}" onclick="openProd(${p.id})">${p.b?`<span class="badge">${esc(p.b)}</span>`:""}${thumb(p,"(max-width:700px) 42vw, 300px")}</div><div class="bd"><span class="cat">${CATL[p.cat]||p.cat}</span><h3 onclick="openProd(${p.id})">${esc(p.n.replace(/^PIYVO /,""))}</h3><p>${esc(p.d)}</p><div class="ft"><span class="pr">${priceOf(p)}<small>${p.pr?"Order online":p.m=="buy"?"Price confirmed on call":"Engineered to order"}</small></span>${p.m=="buy"?`<button type="button" class="plus" onclick="add(${p.id})" aria-label="Add ${esc(p.n)} to your bag">${svg("plus")}</button>`:`<button type="button" class="enq" onclick="openQuote({pid:${p.id},use:useFor(${p.id})})">Get a quote</button>`}</div></div></article>`).join("")||`<div class="empty">Nothing matches “${esc($("q").value)}”. <a class="link" href="#contact">Ask us directly</a></div>`}
+ $("prods").innerHTML=L.map((p,i)=>`<article class="card" style="--dl:${Math.min(i,8)*.05}s"><div class="ph${p.cut?" c":" p"}" onclick="openProd(${p.id})">${p.b?`<span class="badge">${esc(p.b)}</span>`:""}${thumb(p,"(max-width:700px) 46vw, 320px",1)}</div><div class="bd"><span class="cat">${CATL[p.cat]||p.cat}</span><h3 onclick="openProd(${p.id})">${esc(p.n.replace(/^PIYVO /,""))}</h3><p>${esc(p.d)}</p><div class="ft"><span class="pr">${priceOf(p)}<small>${p.pr?"Order online":p.m=="buy"?"Price confirmed on call":"Engineered to order"}</small></span>${p.m=="buy"?`<button type="button" class="plus" onclick="add(${p.id})" aria-label="Add ${esc(p.n)} to your bag">${svg("plus")}</button>`:`<button type="button" class="enq" onclick="openQuote({pid:${p.id},use:useFor(${p.id})})">Get a quote</button>`}</div></div></article>`).join("")||`<div class="empty">Nothing matches “${esc($("q").value)}”. <a class="link" href="#contact">Ask us directly</a></div>`}
 $("q").addEventListener("input",draw);draw();
 function openProd(id){const p=byId(id);if(!p)return;if(p.cut){openSig(p.c);return}const m=$("modal");
- m.innerHTML=`<button class="x" type="button" onclick="closeAll()" aria-label="Close">${X}</button><div class="mgrid"><div class="mimg">${art(p.a,p.al)}<span class="cr">Illustration</span></div><div class="mi"><p class="kick">${CATL[p.cat]||p.cat}</p><h2>${esc(p.n)}</h2><p>${esc(p.d)}</p><table class="spec">${Object.entries(p.s).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table><div class="mprice">${priceOf(p)}<small>${p.m=="buy"?"Order online. Our team confirms the final price with you before payment.":"Our engineers size it to your site and your water."}</small></div><div class="mact">${p.m=="buy"?`<button type="button" class="btn ink" onclick="add(${p.id});openCart()">Add to bag</button><button type="button" class="btn line" onclick="buyNow(${p.id})">Buy now</button>`:`<button type="button" class="btn ink" onclick="openQuote({pid:${p.id},use:useFor(${p.id})})">Get a quote ${svg("arrow")}</button><button type="button" class="btn line" onclick="add(${p.id});openCart()">Add to enquiry</button>`}<a class="btn wa" href="${waLink("Hi PIYVO, I'm interested in: "+p.n)}" target="_blank" rel="noopener">WhatsApp</a></div></div></div>`;
+ m.innerHTML=`<button class="x" type="button" onclick="closeAll()" aria-label="Close">${X}</button><div class="mgrid"><div class="mimg p"><img class="ph" src="${p.img}" alt="${esc(p.n)}">${p.cap?`<span class="cap">${p.cap}</span>`:""}<span class="cr">Representative photo</span></div><div class="mi"><p class="kick">${CATL[p.cat]||p.cat}</p><h2>${esc(p.n)}</h2><p>${esc(p.d)}</p><table class="spec">${Object.entries(p.s).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table><div class="mprice">${priceOf(p)}<small>${p.m=="buy"?"Order online. Our team confirms the final price with you before payment.":"Our engineers size it to your site and your water."}</small></div><div class="mact">${p.m=="buy"?`<button type="button" class="btn ink" onclick="add(${p.id});openCart()">Add to bag</button><button type="button" class="btn line" onclick="buyNow(${p.id})">Buy now</button>`:`<button type="button" class="btn ink" onclick="openQuote({pid:${p.id},use:useFor(${p.id})})">Get a quote ${svg("arrow")}</button><button type="button" class="btn line" onclick="add(${p.id});openCart()">Add to enquiry</button>`}<a class="btn wa" href="${waLink("Hi PIYVO, I'm interested in: "+p.n)}" target="_blank" rel="noopener">WhatsApp</a></div></div></div>`;
  openM()}
 
 /* ---------- service ---------- */
@@ -591,7 +550,7 @@ function palDraw(){const raw=$("pq").value,q=norm(raw);let rows=[];
  palRows=rows;palSel=0;const pres=$("pres");
  if(!rows.length){pres.innerHTML=`<div class="pnone">Nothing found for “${esc(raw)}”.<br>Ask us directly on <a href="${waLink("Hi PIYVO, I was looking for: "+raw)}" target="_blank" rel="noopener">WhatsApp</a> or call <a href="tel:+919413033887">+91 94130 33887</a>.</div>`;return}
  let h="",g="";rows.forEach((x,i)=>{if(x.g!=g){g=x.g;h+=`<div class="pgh">${esc(g)}</div>`}
-  const ic=x.p?`<span class="pi">${x.p.cut?`<img src="${sm(x.p.img)}" alt="">`:art(x.p.a,x.p.al)}</span>`:`<span class="pi">${svg(x.i||"arrow")}</span>`;
+  const ic=x.p?`<span class="pi">${mini(x.p)}</span>`:`<span class="pi">${svg(x.i||"arrow")}</span>`;
   const open=x.href?`<a href="${x.href}"${/^https?:/.test(x.href)?' target="_blank" rel="noopener"':""}`:`<button type="button"`;
   h+=`${open} class="prw${i==0?" on":""}${x.yes?" yes":""}${x.ans?" qa2":""}" data-i="${i}" role="option" aria-selected="${i==0}">${ic}<span class="pt2"><b>${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:""}</span><span class="pk">${x.href?"Open":"Enter ↵"}</span></${x.href?"a":"button"}>`});
  pres.innerHTML=h;pres.scrollTop=0}
@@ -614,7 +573,7 @@ function chg(i,d){const l=cart[i];if(!l)return;l.q+=d;if(l.q<1)cart.splice(i,1);
 function openCart(){document.querySelectorAll(".toast").forEach(t=>t.remove());closePal(true);$("modal").classList.remove("open");renderCart();$("drawer").classList.add("open");$("scrim").classList.add("on");lock(true)}
 function renderCart(){$("dtitle").textContent="Your bag";
  if(!cart.length){$("cb").innerHTML=`<div class="okv"><div class="tick" style="background:var(--mist)"><svg viewBox="0 0 24 24" style="stroke:var(--ink);stroke-dashoffset:0;animation:none">${I.bag}</svg></div><h3>Your bag is empty</h3><p>Explore the Signature collection and spares, or add plants to an enquiry.</p></div>`;$("cf").innerHTML=`<button type="button" class="btn ink block" onclick="closeAll();pick('All')">Browse the range</button>`;return}
- $("cb").innerHTML=cart.map((c,i)=>{const p=byId(c.id);return`<div class="li"><div class="th">${p.cut?`<img src="${sm(p.img)}" alt="">`:art(p.a,p.al)}</div><div class="t">${esc(lname(c))}<small>${p.pr?inr(p.pr)+(c.q>1?" × "+c.q:"")+(c.o?" · controller price on call":""):p.m=="buy"?"Price confirmed on call":"Custom quote"}</small></div><div class="qty"><button type="button" onclick="chg(${i},-1)" aria-label="Decrease">–</button><b>${c.q}</b><button type="button" onclick="chg(${i},1)" aria-label="Increase">+</button></div></div>`}).join("");
+ $("cb").innerHTML=cart.map((c,i)=>{const p=byId(c.id);return`<div class="li"><div class="th">${mini(p)}</div><div class="t">${esc(lname(c))}<small>${p.pr?inr(p.pr)+(c.q>1?" × "+c.q:"")+(c.o?" · controller price on call":""):p.m=="buy"?"Price confirmed on call":"Custom quote"}</small></div><div class="qty"><button type="button" onclick="chg(${i},-1)" aria-label="Decrease">–</button><b>${c.q}</b><button type="button" onclick="chg(${i},1)" aria-label="Increase">+</button></div></div>`}).join("");
  const nb=cart.filter(c=>byId(c.id).m=="buy").length,nq=cart.length-nb,tot=cart.reduce((a,c)=>a+(byId(c.id).pr||0)*c.q,0);
  $("cf").innerHTML=(tot?`<div class="subt"><span>Subtotal</span><b>${inr(tot)}</b></div>`:"")+`<p class="dnote">${[nb?`${nb} item${nb>1?"s":""} to buy`:"",nq?`${nq} project${nq>1?"s":""} for a quote`:""].filter(Boolean).join(" · ")}. Our team confirms the final price with you before you pay.</p><button type="button" class="btn ink block" onclick="checkout()">Checkout ${svg("arrow")}</button>`}
 function payPick(el){document.querySelectorAll(".pay label").forEach(l=>l.classList.toggle("on",l.contains(el)))}
