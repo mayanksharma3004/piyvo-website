@@ -466,7 +466,7 @@ function openService(type){type=type||"";let amc="";if(/^AMC: /.test(type)){amc=
  const mark=(id,v)=>$(id).querySelectorAll(".chip").forEach(c=>{const on=c.dataset.v==v;c.classList.toggle("on",on);c.setAttribute("aria-pressed",String(on))});
  $("v-type").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;VS.t=b.dataset.v;mark("v-type",VS.t);$("v-amcw").hidden=VS.t!="AMC plans"};
  $("v-amc").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;VS.a=b.dataset.v;mark("v-amc",VS.a)};
- const d=$("v_date");if(d)d.min=new Date().toISOString().slice(0,10);
+ const d=$("v_date");if(d){const t=new Date();d.min=new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
  openM("sm")}
 function sendSvc(e){e.preventDefault();const g=id=>$(id).value.trim();const t=VS.t=="AMC plans"&&VS.a?"AMC: "+VS.a:VS.t;
  const url=waLink(`Hi PIYVO, I'd like to book a service.\nService: ${t||"-"}\nName: ${g("v_name")}\nMobile: ${g("v_phone")}\nArea: ${g("v_addr")}\nPreferred date: ${g("v_date")||"-"}\nPurifier and problem: ${g("v_note")||"-"}`);
