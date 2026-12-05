@@ -36,7 +36,9 @@ bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
 pin:'<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
 phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
 chat:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/>',
-search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'};
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+truck:'<path d="M2 6h12v10H2zM14 9h4.5L22 12.5V16h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>',
+store:'<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M3 9h18M9 20v-6h6v6"/>'};
 const svg=(k,c)=>`<svg viewBox="0 0 24 24" class="i${c?" "+c:""}" aria-hidden="true">${I[k]||I.drop}</svg>`;
 const inr=n=>"₹"+Number(n).toLocaleString("en-IN");
 const mqm=q=>!!(window.matchMedia&&window.matchMedia(q).matches);
@@ -173,7 +175,7 @@ const P=[
 const byId=id=>P.find(p=>p.id==id);
 const priceOf=p=>p.pr?inr(p.pr):(p.m=="buy"?"Best price":"Custom quote");
 const CATL={Domestic:"Home",STP:"STP / ETP",Pools:"Pools & parks",Lab:"Lab water"};
-const NEEDS=["Home RO purifier","Commercial RO","Industrial plant","STP / ETP","Pool / Water park","Water softener","Lab / Zero-TDS water","Spares / service","Other"];
+const NEEDS=["Home RO purifier","Commercial RO","Industrial plant","STP / ETP","Pool / Water park","Water softener","Lab / Zero-TDS water","Spares / service","Dealership / distribution","Other"];
 /* business enquiries: key, label, icon, popular systems */
 const USES=[["office","Office or shop","office",[4,5,6,13]],["hotel","Hotel or café","hotel",[6,13,7,10]],["factory","Factory","factory",[7,8,9,13]],["society","Housing society","society",[9,10,13]],["school","School or hospital","school",[6,8,14]],["lab","Laboratory","lab",[14,7]],["pool","Pool or water park","pool",[11,12]],["other","Something else","q",[9,10,13,15]]];
 const CAPS=["Up to 2,000 L a day","2,000 to 25,000 L a day","25,000 L to 1 lakh L a day","Over 1 lakh L a day","Not sure yet"];
@@ -253,10 +255,13 @@ const PL=[
 ["Alwar",27.553,76.605,GRP[0],[-17,7,"end"],1],
 ["Bhiwadi",28.21,76.86,GRP[0],[10,4,"start"]],
 ["Neemrana",27.99,76.38,GRP[0],[0,20,"middle"]],
-["Rajgarh",27.24,76.62,GRP[0],[-10,4,"end"]],
+["Rajgarh",27.24,76.62,GRP[0],[10,4,"start"]],
 ["Ramgarh",27.58,76.80,GRP[0],[10,-6,"start"]],
 ["Lakshmangarh",27.37,76.87,GRP[0],[10,4,"start"]],
 ["Khedli",27.20,77.03,GRP[0],[0,18,"middle"]],
+["Thanagazi",27.27,76.32,GRP[0],[-10,4,"end"]],
+["Akbarpur",27.47,76.52,GRP[0],0],
+["Outer Jaipur",27.42,76.07,GRP[0],[-10,4,"end"],1],
 ["Bharatpur",27.22,77.49,GRP[1],[0,18,"middle"],1],
 ["Deeg",27.47,77.33,GRP[1],[0,-11,"middle"]],
 ["Mathura",27.49,77.67,GRP[1],[0,-11,"middle"],1],
@@ -277,9 +282,9 @@ const PL=[
 ["Hisar",29.15,75.72,GRP[3],[10,4,"start"],1],
 ["Fatehabad",29.52,75.45,GRP[3],[0,-11,"middle"]],
 ["Sirsa",29.53,75.03,GRP[3],[0,-11,"middle"],1]];
-const ALIAS={"gurgaon":"Gurugram","new delhi":"Delhi","delhi ncr":"Delhi","ncr":"Delhi","dadri":"Charkhi Dadri","charkhi":"Charkhi Dadri","noida extension":"Greater Noida","greater noida west":"Greater Noida","laxmangarh":"Lakshmangarh","lachhmangarh":"Lakshmangarh","mahendergarh":"Mahendragarh","hissar":"Hisar","fatehbad":"Fatehabad","narnol":"Narnaul","bhiwari":"Bhiwadi","neemrana":"Neemrana"};
+const ALIAS={"gurgaon":"Gurugram","new delhi":"Delhi","delhi ncr":"Delhi","ncr":"Delhi","dadri":"Charkhi Dadri","charkhi":"Charkhi Dadri","noida extension":"Greater Noida","greater noida west":"Greater Noida","laxmangarh":"Lakshmangarh","lachhmangarh":"Lakshmangarh","mahendergarh":"Mahendragarh","hissar":"Hisar","fatehbad":"Fatehabad","narnol":"Narnaul","bhiwari":"Bhiwadi","neemrana":"Neemrana","thanagaji":"Thanagazi","thana gazi":"Thanagazi","thana gaji":"Thanagazi","shahpura":"Outer Jaipur","viratnagar":"Outer Jaipur","virat nagar":"Outer Jaipur","bairath":"Outer Jaipur","kotputli":"Outer Jaipur","paota":"Outer Jaipur","manoharpur":"Outer Jaipur","jamwa ramgarh":"Outer Jaipur","jamwaramgarh":"Outer Jaipur"};
 const PALIAS={};Object.entries(ALIAS).forEach(([a,n])=>{PALIAS[n]=(PALIAS[n]?PALIAS[n]+" ":"")+a});
-const AREA=[/^11\d/,/^12[1-5]/,/^127/,/^201/,/^301/,/^321/,/^281/,/^303[35]/];
+const AREA=[/^11\d/,/^12[1-5]/,/^127/,/^201/,/^301/,/^321/,/^281/,/^303[35]/,/^3031/];
 const inArea=z=>AREA.some(r=>r.test(z));
 function findPlace(raw){const q=norm(raw);if(q.length<3)return-1;if(ALIAS[q])return PL.findIndex(p=>p[0]==ALIAS[q]);
  let i=PL.findIndex(p=>norm(p[0])==q);if(i<0)i=PL.findIndex(p=>norm(p[0]).startsWith(q));
@@ -290,11 +295,13 @@ const talk=v=>`<a href="#contact" onclick="prefill('${ok1(v)}')">Talk to us</a>`
 function prefill(v){const c=$("c_loc");if(c)c.value=v;closePal(true);closeAll()}
 function areaAnswer(raw){const z=String(raw||"").trim();
  if(!z)return{ok:0,html:"Type your town or a 6-digit pincode."};
+ const ask=(t,m)=>`<a href="${waLink(m)}" target="_blank" rel="noopener">${t}</a>`;
  if(/^[\d\s]+$/.test(z)){const d=z.replace(/\s/g,"");if(d.length!=6)return{ok:0,html:"Please enter a 6-digit pincode."};
-  return inArea(d)?{ok:1,html:`Yes, we already work in your area (${d}). ${talk(d)}`}:{ok:0,html:`${d} isn't on our usual list, but we may still be able to help. <a href="${waLink("Hi PIYVO, do you work in pincode "+d+"?")}" target="_blank" rel="noopener">Ask on WhatsApp</a>`}}
+  return inArea(d)?{ok:1,html:`Yes, we already work in your area (${d}). ${talk(d)}`}:{ok:0,html:`${d} is outside our service area, but we deliver PIYVO products anywhere in India. ${ask("Ask about installation","Hi PIYVO, I'm at pincode "+d+". Can you deliver and install here?")}`}}
+ if(/^jaipur\b/.test(norm(z)))return{ok:1,html:`We work in outer Jaipur on the Alwar side, such as Shahpura, Viratnagar and Kotputli, and we deliver products anywhere in Jaipur. ${talk("Jaipur")}`};
  const i=findPlace(z);
- if(i>=0){const n=PL[i][0];return{ok:1,html:`Yes, PIYVO works in ${n}${i===0?", our home town":""}. ${talk(n)}`}}
- return{ok:0,html:`${esc(z)} isn't on our usual list, but we may still be able to help. <a href="${waLink("Hi PIYVO, do you work in "+z+"?")}" target="_blank" rel="noopener">Ask on WhatsApp</a>`}}
+ if(i>=0){const n=PL[i][0];return{ok:1,html:`Yes, PIYVO works in ${n=="Outer Jaipur"?"outer Jaipur on the Alwar side":n}${i===0?", our home town":""}. ${talk(n)}`}}
+ return{ok:0,html:`${esc(z)} isn't one of our service towns yet, but we deliver PIYVO products anywhere in India. ${ask("Ask about installation","Hi PIYVO, I'm in "+z+". Can you deliver and install here?")}`}}
 function areaOpen(){const a=$("harea");a.classList.add("open");setTimeout(()=>$("hpin").focus({preventScroll:true}),60)}
 function heroArea(e){if(e)e.preventDefault();const r=areaAnswer($("hpin").value),o=$("hres");o.className="ares"+(r.ok?" ok":"");o.innerHTML=r.html}
 $("hpin").addEventListener("input",()=>{const v=$("hpin").value.trim();if(/^\d{6}$/.test(v)||(v.length>=3&&findPlace(v)>=0))heroArea();else{$("hres").className="ares";$("hres").textContent=""}});
@@ -378,11 +385,13 @@ const ST=[
 ["RO membrane","atom","Removes dissolved salts and heavy metals. TDS falls to around 60 to 70.",65,"TDS 60 to 70 ppm","#86B8DE",3],
 ["UV chamber","sun","Deactivates bacteria and viruses. TDS stays around 60 to 70.",65,"TDS 60 to 70 ppm","#70B4EA",1],
 ["UF membrane","shield","A final barrier for cysts and the finest particles.",64,"TDS around 64 ppm","#5DAEF0",0],
-["Mineral & alkaline","leaf","Adds back healthy minerals for a natural, balanced taste.",100,"TDS around 100 ppm","#4AA2F5",0],
+["Mineral & alkaline","leaf","Adds back healthy minerals such as calcium, magnesium and potassium, and gently raises the pH for a natural, balanced taste.",100,"TDS around 100 ppm","#4AA2F5",0],
 ["TDS controller","sliders","Optional. Set the final TDS to the taste you like.",100,"Your choice","#3A86E8",0]];
 $("pstages").innerHTML=ST.map((s,i)=>`<article class="st" data-i="${i}" style="--sc:${s[5]}"><span class="n">${i==ST.length-1?"Optional":"Stage "+(i+1)}</span><h3>${s[0]}</h3><p>${s[2]}</p><span class="tv">${s[4]}</span>${i==ST.length-1?`<div class="tdsc"><div class="tdsch"><span>Set your taste</span><b id="tcv">100 ppm</b></div><input type="range" id="tcr" min="40" max="200" step="5" value="100" aria-label="Final TDS in ppm"><p id="tct">Balanced and recommended for daily drinking.</p></div>`:""}</article>`).join("");
 const dirt=$("dirt"),water=$("water");
 for(let i=0;i<16;i++){const d=document.createElement("i");d.style.left=(10+Math.random()*78)+"%";d.style.top=(Math.random()*85)+"%";dirt.appendChild(d)}
+const MN=[["Ca","#F3E7D3"],["Mg","#9FE8E6"],["K","#CDBEFF"]];
+$("mins").innerHTML=Array.from({length:12},(_,k)=>{const m=MN[k%3];return`<i class="mb" style="left:${(10+((k*29)%78)).toFixed(0)}%;--c:${m[1]};--d:${(4.2+(k%4)*.55).toFixed(2)}s;animation-delay:${(-k*.61).toFixed(2)}s"><b>${m[0]}</b></i>`}).join("");
 for(let i=0;i<6;i++){const b=document.createElement("i");b.className="bub";b.style.left=(14+Math.random()*72)+"%";b.style.animationDelay=(-Math.random()*5)+"s";b.style.animationDuration=(4+Math.random()*3)+"s";water.appendChild(b)}
 let pi=-1;
 function pgo(i){if(i===pi)return;pi=i;const s=ST[i],last=i==ST.length-1;
@@ -391,6 +400,7 @@ function pgo(i){if(i===pi)return;pi=i;const s=ST[i],last=i==ST.length-1;
  tween($("ptds"),last?+$("tcr").value:s[3],900);
  $("pbar").style.width=((i+1)/ST.length*100)+"%";
  water.style.setProperty("--wc",s[5]);water.style.setProperty("--wl",s[6]>3?.12:.42);
+ water.parentElement.classList.toggle("min",i>=5);$("pmin").classList.toggle("on",i>=5);
  [...dirt.children].forEach((d,k)=>d.style.opacity=k<s[6]?1:0)}
 const pIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)pgo(+e.target.dataset.i)}),{rootMargin:"-48% 0px -48% 0px"});
 document.querySelectorAll(".st").forEach(e=>pIO.observe(e));
@@ -468,6 +478,23 @@ function openService(type){type=type||"";let amc="";if(/^AMC: /.test(type)){amc=
  $("v-amc").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;VS.a=b.dataset.v;mark("v-amc",VS.a)};
  const d=$("v_date");if(d){const t=new Date();d.min=new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
  openM("sm")}
+let DS={t:"Dealership"};
+function openDeal(t){DS={t:t||"Dealership"};const m=$("modal");const T=[["store","Dealership"],["truck","Distributorship"],["layers","Other partnership"]];
+ m.innerHTML=`<button class="x" type="button" onclick="closeAll()" aria-label="Close">${X}</button><div class="mhead"><p class="kick">Partner with PIYVO</p><h2>Become a PIYVO dealer</h2><p>Tell us a little about you. Our team will call you and get you started directly.</p></div>
+ <form class="mbody" id="dlform" onsubmit="sendDeal(event)">
+  <div><span class="lbl">I'm interested in</span><div class="chipset" id="d-type">${T.map(x=>`<button type="button" class="chip${x[1]==DS.t?" on":""}" data-v="${x[1]}" aria-pressed="${x[1]==DS.t}">${svg(x[0])}${x[1]}</button>`).join("")}</div></div>
+  <div class="g2"><div><label class="f" for="d_name">Name</label><input class="fi" id="d_name" required autocomplete="name"></div><div><label class="f" for="d_phone">Mobile</label><input class="fi" id="d_phone" required inputmode="tel" autocomplete="tel" pattern="[0-9+ \\-]{10,15}" placeholder="10-digit mobile"></div></div>
+  <div><label class="f" for="d_town">Town or city</label><input class="fi" id="d_town" required placeholder="e.g. Jaipur"></div>
+  <div><label class="f" for="d_biz">Your current business (optional)</label><textarea class="fi" id="d_biz" style="min-height:76px" placeholder="e.g. Electronics shop, plumbing contractor"></textarea></div>
+  <button class="btn ink block" type="submit">Send on WhatsApp ${svg("arrow")}</button>
+  <p class="fnote">This opens WhatsApp with your details ready to send. You can also call +91 94130 33887.</p>
+ </form>`;
+ $("d-type").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;DS.t=b.dataset.v;$("d-type").querySelectorAll(".chip").forEach(c=>{const on=c.dataset.v==DS.t;c.classList.toggle("on",on);c.setAttribute("aria-pressed",String(on))})};
+ openM("sm")}
+function sendDeal(e){e.preventDefault();const g=id=>$(id).value.trim(),nm=g("d_name");
+ const url=waLink(`Hi PIYVO, I'm interested in a ${DS.t.toLowerCase()}.\nName: ${nm}\nMobile: ${g("d_phone")}\nTown: ${g("d_town")}\nAbout my business: ${g("d_biz")||"-"}`);
+ openWA(url);
+ $("dlform").outerHTML=`<div class="mbody">${okHTML(`Thank you${nm?", "+esc(nm.split(" ")[0]):""}.`,"WhatsApp has opened with your details ready to send. If it didn't open, tap below or call +91 94130 33887.",url)}</div>`}
 function sendSvc(e){e.preventDefault();const g=id=>$(id).value.trim();const t=VS.t=="AMC plans"&&VS.a?"AMC: "+VS.a:VS.t;
  const url=waLink(`Hi PIYVO, I'd like to book a service.\nService: ${t||"-"}\nName: ${g("v_name")}\nMobile: ${g("v_phone")}\nArea: ${g("v_addr")}\nPreferred date: ${g("v_date")||"-"}\nPurifier and problem: ${g("v_note")||"-"}`);
  openWA(url);
@@ -476,6 +503,25 @@ function sendSvc(e){e.preventDefault();const g=id=>$(id).value.trim();const t=VS
 /* ---------- story ---------- */
 const WHY=[["factory","Own manufacturing","Built in our Alwar facility, so we control quality, finish and price."],["shield","Never compromised","A decade of putting people's health and trust before shortcuts."],["tag","Honest pricing","Big-brand quality without the big-brand markup."],["wrench","Install & service","Our own team installs and services what we sell, across the region."]];
 $("why").innerHTML=WHY.map(w=>`<div class="prm">${svg(w[0])}<h3>${w[1]}</h3><p>${w[2]}</p></div>`).join("");
+
+/* story photo: layered 3D stage that drifts on its own and follows the pointer */
+(function(){const st=$("sstage");if(!st||REDUCE)return;
+ let on=false,hov=false,tx=0,ty=0,x=0,y=0,raf=0;const t0=performance.now();
+ const set=(k,v)=>st.style.setProperty(k,v);
+ function frame(t){raf=0;if(!on)return;
+  const r=st.getBoundingClientRect(),p=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight));
+  if(!hov){const k=(t-t0)/1000;tx=Math.sin(k*.42)*.34;ty=Math.cos(k*.31)*.16+p*.22}
+  x+=(tx-x)*.06;y+=(ty-y)*.06;
+  set("--ry",(x*7).toFixed(2)+"deg");set("--rx",(-y*5).toFixed(2)+"deg");
+  set("--fx",(-x*18).toFixed(1)+"px");set("--fy",(-y*12).toFixed(1)+"px");
+  set("--nx",(x*12).toFixed(1)+"px");set("--ny",(y*5).toFixed(1)+"px");
+  set("--cx",(x*30).toFixed(1)+"px");set("--cy",(y*18).toFixed(1)+"px");
+  set("--gx",(50+x*90).toFixed(1)+"%");set("--gy",(28+y*70).toFixed(1)+"%");
+  raf=requestAnimationFrame(frame)}
+ const go=()=>{if(!raf&&on)raf=requestAnimationFrame(frame)};
+ new IntersectionObserver(es=>{on=es[0].isIntersecting;go()},{rootMargin:"80px"}).observe(st);
+ if(FINE){st.addEventListener("pointermove",e=>{const r=st.getBoundingClientRect();hov=true;tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;go()});
+  st.addEventListener("pointerleave",()=>{hov=false;go()})}})();
 
 /* ---------- map ---------- */
 const prj=(la,lo)=>[40+(lo-74.85)*172,40+(29.75-la)*196];
@@ -494,17 +540,20 @@ const prj=(la,lo)=>[40+(lo-74.85)*172,40+(29.75-la)*196];
 $("plist").innerHTML=GRP.map(gn=>`<div class="grp"><span class="lbl">${gn}</span><div class="chips">${PL.map((p,i)=>p[3]==gn?`<button type="button" data-i="${i}"${i===0?' class="hq"':""} onmouseenter="hl(${i},1)" onmouseleave="hl(${i},0)" onclick="placePick(${i})">${p[0]}${i===0?" · HQ":""}</button>`:"").join("")}</div></div>`).join("");
 function hl(i,on){const g=document.querySelector(`#map .pt[data-i="${i}"]`);if(g)g.classList.toggle("on",!!on);const b=document.querySelector(`#plist button[data-i="${i}"]`);if(b)b.classList.toggle("on",!!on)}
 function placePick(i){const n=PL[i][0];toast(`Yes, PIYVO works in ${n}.`,["Talk to us",()=>{go("#contact");$("c_loc").value=n}])}
-$("fplaces").textContent="Where we work: "+PL.map(p=>p[0]).join(" · ")+", and the villages around them.";
+$("fplaces").textContent="Where we work: "+PL.map(p=>p[0]).join(" · ")+", and the villages around them. Delivery across India.";
+document.querySelectorAll("[data-count='27']").forEach(e=>{e.dataset.count=PL.length;e.textContent=PL.length});
 function checkPin(){const r=areaAnswer($("pin").value),o=$("pinr");o.className=r.ok?"ok":"";o.innerHTML=r.html}
 $("pin").addEventListener("keydown",e=>{if(e.key==="Enter")checkPin()});
 
 /* ---------- faq ---------- */
-const FAQ=[["Where does PIYVO work?","We are based in Alwar and already work across Alwar and nearby towns (Bhiwadi, Neemrana, Rajgarh, Ramgarh, Lakshmangarh, Khedli and the villages around them), Bharatpur, Deeg, Mathura and Dausa, all of Delhi NCR, and Haryana from Rewari, Narnaul, Mahendragarh, Charkhi Dadri, Jhajjar and Rohtak to Bhiwani, Hisar, Fatehabad and Sirsa."],
+const FAQ=[["Where does PIYVO work?","We are based in Alwar and already work across Alwar and nearby towns (Bhiwadi, Neemrana, Rajgarh, Ramgarh, Lakshmangarh, Khedli, Thanagazi, Akbarpur and the villages around them), outer Jaipur on the Alwar side, Bharatpur, Deeg, Mathura and Dausa, all of Delhi NCR, and Haryana from Rewari, Narnaul, Mahendragarh, Charkhi Dadri, Jhajjar and Rohtak to Bhiwani, Hisar, Fatehabad and Sirsa."],
+["Do you deliver outside these areas?","Yes. We deliver PIYVO purifiers, filters and spares anywhere in India. Installation, servicing and AMC are available in the areas on our map, and our team will tell you what is possible for your town."],
 ["How do I pay for an online order?","Place your order on the site and our team confirms the final price and delivery with you on call or WhatsApp. You can then pay online by UPI or card through a secure payment link, or choose cash on delivery."],
 ["What is the difference between Signature and Signature Black?","Both purify with RO, UV and UF and add back minerals for a natural taste. The Signature (₹8,000) has a white body with an azure or copper accent. The Signature Black (₹10,000) has a graphite body, brushed-metal trim and a see-through tank."],
 ["What is the TDS controller?","An optional add-on that lets us set the final TDS of your water, typically around 100 ppm for a balanced taste. We adjust it to your source water and your preference at installation."],
 ["Can you build a plant to my exact requirement?","Yes. We design and manufacture plants from 500 LPH up to 5 lakh litres per day, plus STPs, softeners, pool and water park systems and zero-TDS lab water."],
-["Do you offer servicing and AMC?","Yes. We offer installation, repairs, filter and membrane replacement, water testing and annual maintenance contracts for homes, businesses and plants, including purifiers from other brands."]];
+["Do you offer servicing and AMC?","Yes. We offer installation, repairs, filter and membrane replacement, water testing and annual maintenance contracts for homes, businesses and plants, including purifiers from other brands."],
+["Can I become a PIYVO dealer or distributor?","Yes. We welcome dealership and distribution enquiries from across India. Tell us your town and your current business, and our team will call you and get you started directly."]];
 $("faq").innerHTML=FAQ.map((f,i)=>`<div class="qa${i===0?" open":""}"><button type="button" aria-expanded="${i===0}" onclick="faqT(this)">${f[0]}<i></i></button><div class="ans"><div><p>${f[1]}</p></div></div></div>`).join("");
 function faqT(b){const q=b.parentElement,o=!q.classList.contains("open");q.classList.toggle("open",o);b.setAttribute("aria-expanded",String(o))}
 function openFaq(i){const q=document.querySelectorAll("#faq .qa")[i];if(!q)return;closePal(true);closeAll();if(!q.classList.contains("open"))faqT(q.querySelector("button"));q.scrollIntoView({behavior:REDUCE?"auto":"smooth",block:"center"});q.classList.remove("flash");void q.offsetWidth;q.classList.add("flash")}
@@ -514,6 +563,8 @@ $("c_need").innerHTML=NEEDS.map(n=>`<option>${n}</option>`).join("");
 const PAL=[],POP=[1,3,5,7,9,10];let palRows=[],palSel=0;
 function buildPal(){const A=(g,t,s,i,k,f,href,w)=>PAL.push({g,t,s,i,h:norm([t,s,k,g].join(" ")),f,href,w:w||0});
  A("Quick actions","Buy a Signature purifier","From ₹8,000. Choose model and finish","home","buy purchase order home ro purifier signature price azure copper black",()=>go("#collection"),0,2);
+ A("Quick actions","Become a PIYVO dealer","Dealership and distribution enquiries","store","dealer dealership distributor distributorship franchise partner partnership business opportunity reseller",()=>openDeal(),0,1);
+ A("Quick actions","Delivery across India","Purifiers, filters and spares delivered anywhere in India","truck","delivery deliver ship shipping courier india all india outside other city state",()=>go("#areas"),0,1);
  A("Quick actions","Get a quote for a plant","Commercial, industrial, STP, pools","factory","quote plant business commercial industrial factory hotel society school hospital estimate",()=>openQuote(),0,2);
  A("Quick actions","Book a service","Installation, repair, filters, AMC","wrench","service book technician installation maintenance visit",()=>openService(),0,2);
  A("Quick actions","Request a repair","A technician will call you back","shield","repair broken not working leak leakage low flow noise problem",()=>openService("Repair & breakdown"),0,1);
@@ -587,7 +638,7 @@ function placeOrder(e){e.preventDefault();if($("o_bot").value)return;
  const url=waLink(`New PIYVO order ${id}\n\n${items}${tot?"\nSubtotal: "+inr(tot):""}\n\nPayment: ${pm}\nName: ${data.name}\nMobile: ${data.phone}\nAddress: ${data.address}, ${z}`);
  openWA(url);
  cart=[];save();$("dtitle").textContent="Almost done";
- $("cb").innerHTML=`<div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>`+okHTML(`Order ${id} is ready to send`,`Send the WhatsApp message that just opened so our team can confirm the price, payment and delivery.${inArea(z)?"":" We'll also confirm that we can reach your pincode."}`,url,"Send order on WhatsApp");
+ $("cb").innerHTML=`<div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>`+okHTML(`Order ${id} is ready to send`,`Send the WhatsApp message that just opened so our team can confirm the price, payment and delivery.${inArea(z)?"":" We deliver across India, and our team will confirm installation for your pincode."}`,url,"Send order on WhatsApp");
  $("cf").innerHTML=`<button type="button" class="btn line block" onclick="closeAll()">Continue browsing</button>`}
 
 /* ---------- keys ---------- */
